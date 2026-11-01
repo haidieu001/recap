@@ -1,0 +1,11 @@
+# Per-stage GĐ2 (snowball). Rule đầy đủ ở Gem master. Đây chỉ command + biến.
+GIAI ĐOẠN 2 | Output: {language} | Genre: {genre}
+
+Dưới đây là các SỔ TAY NHÂN VẬT cục bộ của từng phần. Gộp thành 1 sổ tay thống nhất tên (viết bằng {language}).
+THÀ SÓT HƠN NHẦM: nghi ngờ thì giữ 2 entry riêng, KHÔNG gộp bừa.
+Chỉ gộp khi NGOẠI HÌNH BẤT BIẾN trùng — bảng tên/cùng văn phòng/suy diễn KHÔNG phải chứng cứ gộp.
+Xuất 1 khối [SỔ TAY CHỐT HẠ], mỗi dòng `Tên chuẩn: <đặc điểm> (biệt danh cũ: ...)`.
+TÊN CHUẨN = cách PHIM gọi (biệt danh phim dùng nhiều như "Ác Mộng", "Gà Mờ" → giữ làm tên chuẩn, KHÔNG đổi sang tên thật).
+Viết XONG → kết thúc bằng ĐÚNG 1 dòng cuối: === HẾT GIAI ĐOẠN 2 ===
+
+{all_notebooks}

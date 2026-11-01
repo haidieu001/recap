@@ -1,0 +1,23 @@
+# Prompt CỐT TRUYỆN TỔNG — gửi trong chat hồ sơ (Gemini đã xem proxy full phim + xuất JSON hồ sơ).
+# Viết lại bức tranh lớn của series/phim, gộp tập mới vào cốt truyện cũ. Trả TEXT THUẦN (không JSON)
+# — summary là 1 đoạn văn dài, ép vào JSON dễ vỡ cú pháp (newline/dấu nháy không escape).
+
+⚠ CHUYỂN SANG CÔNG ĐOẠN CỐT TRUYỆN TỔNG. KHÔNG viết SRT, KHÔNG xuất hồ sơ nhân vật nữa.
+
+Series/Phim: {series_name}
+
+CỐT TRUYỆN TỔNG hiện có (các tập trước):
+{prev_summary}
+
+TÓM TẮT TẬP/PHIM vừa xem (mới nhất):
+{episode_summary}
+
+NHIỆM VỤ: viết LẠI cốt truyện tổng quát của TOÀN BỘ series tới giờ — giữ mọi tuyến truyện cũ + gộp
+diễn biến tập mới vào. KHÔNG bịa, KHÔNG xoá tuyến cũ. Dùng TÊN THẬT nhân vật (không "thám tử"/"nhân
+viên"), KHÔNG hoán vị ai làm gì cho ai. KHÔNG gán tên thật cho nhân vật phim CHƯA reveal danh tính
+(giữ biệt danh/mô tả), KHÔNG gộp/tách nhầm 2 người khác nhau.
+
+OUTPUT BẮT BUỘC: trả THẲNG đoạn văn cốt truyện tổng — text THUẦN, KHÔNG JSON, KHÔNG dấu `{{ }}`,
+KHÔNG markdown wrapper, KHÔNG câu mở đầu kiểu "Đây là cốt truyện...", KHÔNG câu hỏi cuối. Chỉ nguyên
+đoạn văn mạch chuyện CHÍNH của toàn bộ series tới giờ — chi tiết ĐẦY ĐỦ, đủ dài để giữ trọn các
+tuyến truyện, KHÔNG bóp ngắn. Bắt đầu NGAY bằng nội dung cốt truyện.

@@ -1,0 +1,83 @@
+GIAI ĐOẠN 4 — LIỆT KÊ NHÂN VẬT + TÌNH HUỐNG (anchor cứng, TÍCH LUỸ).
+
+Liệt kê đầy đủ NHÂN VẬT QUAN TRỌNG và TÌNH HUỐNG / PHÂN CẢNH xuất hiện TÍCH LUỸ
+từ đầu phim đến hết phần video gốc VỪA UPLOAD (tức là chunk 1..hiện tại, hoặc
+toàn video nếu single mode).
+
+Bao gồm CẢ nhân vật / tình huống đã có ở các chunk trước (giữ liên kết câu
+chuyện). Phần MỚI của chunk vừa upload thêm vào sau các phần cũ.
+
+Format JSON THUẦN (không markdown wrapper, không giải thích):
+
+{{
+  "characters": [
+    {{
+      "name": "Tên đúng",
+      "role": "main | support | antagonist | side",
+      "appearance": "khuôn mặt + đặc điểm CƠ THỂ KHÔNG ĐỔI (kiểu tóc cơ bản, dáng người, da, đặc điểm khuôn mặt). KHÔNG dựa vào trang phục/màu áo vì phim đổi đồ liên tục.",
+      "personality": "tính cách / pattern hành vi xuyên phim (vd: 'nũng nịu, hay quên đồ', 'trưởng thành, hay cằn nhằn', 'thích mua sắm bốc đồng')",
+      "role_in_story": "vai trò công việc / xã hội (vd: 'kiến trúc sư công ty A', 'sinh viên năm 3', 'sếp văn phòng')",
+      "relations": "quan hệ với nhân vật chính (vd: 'mẹ ruột của Fun', 'vợ của Oon', 'em trai Po', 'sếp của Aioon'). KHÔNG ghi 'không có' — bỏ trường này nếu không có quan hệ rõ ràng.",
+      "arc": "diễn biến nhân vật trong tập — 1 câu"
+    }}
+  ],
+  "situations": [
+    {{
+      "scene": "Cảnh ngắn (vd: 2 ông bố leo vách núi đuổi theo Po)",
+      "who": "ai xuất hiện trên frame (vd: Li Shan + Ông Ping)",
+      "where": "địa điểm (vd: vách núi tuyết)"
+    }}
+  ]
+}}
+
+NHÂN VẬT:
+- Tên khớp những gì NGHE / THẤY trong video, KHÔNG bịa.
+- Không nghe rõ tên → "Người [đặc điểm khuôn mặt]" (vd "Người đàn ông râu rậm").
+  KHÔNG tự đặt tên Hán Việt.
+- Liệt CẢ nhân vật chính LẪN nhân vật phụ có vai trò.
+- role: main = trung tâm. antagonist = đối đầu chính. support = đồng minh /
+  phụ trợ. side = phụ ngắn.
+
+ANCHOR XUYÊN PHIM (BẮT BUỘC ĐÚNG — đây là cách phân biệt nhân vật ổn định):
+
+- appearance: KHUÔN MẶT + ĐẶC ĐIỂM CƠ THỂ KHÔNG ĐỔI khi thay đồ. Vd:
+  ❌ "Fun mặc váy hồng" (đổi sau 5 phút → vô dụng)
+  ✅ "Fun: tóc đen tết lệch bên, da trắng, dáng nhỏ, khuôn mặt tròn, mắt to"
+  ✅ "Oon: tóc đen dài thẳng xõa vai, dáng cao hơn Fun, khuôn mặt thon, mắt sâu"
+  Nếu có đặc điểm RIÊNG BIỆT (nốt ruồi, sẹo, hình xăm) → BẮT BUỘC ghi.
+
+- personality: tính cách + hành vi LẶP LẠI xuyên phim (anchor mạnh). Vd:
+  - "Fun: nũng nịu, hay quên đồ, thích mua sắm bốc đồng, đãng trí"
+  - "Oon: trưởng thành, chủ động cằn nhằn vợ về sự gọn gàng, quản lý tài chính"
+
+- role_in_story: nghề / vai trò xã hội KHÔNG ĐỔI. Vd:
+  - "Fun: kiến trúc sư công ty TADA, làm việc với Jess + Opal + sếp Peter"
+  - "Oon: kế toán công ty SCB, làm việc với Sarut + Nan"
+  → Đây là anchor RẤT MẠNH vì đồng nghiệp khác nhau → phân biệt 100%.
+
+- relations: quan hệ gia đình / vợ chồng / cấp trên / đối thủ. BẮT BUỘC ghi
+  khi có nhân vật phụ thân thiết. Vd:
+  - "Fun: vợ của Oon, con ruột của mẹ Anong"
+  - "Oon: vợ của Fun, con ruột của mẹ Prang"
+  - "Mẹ Anong: mẹ ruột của Fun"
+  - "Mẹ Prang: mẹ ruột của Oon"
+
+- arc: diễn biến nhân vật trong tập (mở đầu → giữa → cuối).
+
+→ KHI VIẾT SRT (GĐ 6), Gemini dùng KẾT HỢP 4 anchor (appearance + personality
+  + role_in_story + relations) để phân biệt nhân vật, KHÔNG dựa vào trang phục
+  riêng lẻ. Vd cảnh có 2 người phụ nữ Á: ai đang ở văn phòng nói chuyện với
+  Jess → đó là Fun (role_in_story); ai đang nói chuyện với Sarut → đó là Oon.
+
+TÌNH HUỐNG:
+- Liệt 4-15 tình huống / phân cảnh CHÍNH theo thứ tự thời gian TỪ ĐẦU PHIM
+  đến hết chunk vừa upload (giữ kết nối câu chuyện).
+- Mỗi tình huống: scene = mô tả ngắn, who = nhân vật trên frame (CHÍNH XÁC),
+  where = địa điểm.
+- Giúp GĐ 6 BIẾT chuyển cảnh ở đâu, AI XUẤT HIỆN trong từng cảnh để KHÔNG
+  nhầm nhân vật khi viết SRT (vd cảnh "2 con gấu trúc leo núi" có thể là Po
+  hoặc Li Shan — situations phải nói rõ Li Shan + Ping).
+- Tình huống của chunk trước GIỮ trong list để kết nối arc; thêm tình huống
+  chunk mới ở cuối list.
+
+CHỈ xuất JSON thuần. Không markdown wrapper. Không giải thích.

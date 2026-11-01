@@ -1,0 +1,16 @@
+GIAI ĐOẠN 3 — BÁO CÁO TỔNG HỢP VIDEO GỐC (chunk cuối {chunk_total}/{chunk_total}, tập {episode_name}).
+
+OUTPUT LANGUAGE (cho SRT GIAI ĐOẠN 6 sau): {language}.
+
+Tổng thời lượng video gốc CHÍNH XÁC: {original_duration_text} (~{original_duration_minutes} phút).
+KHÔNG ước tính sai. Chunk cuối thường ngắn hơn — tổng = SUM tất cả chunk.
+
+Xem hết chunk cuối + tổng hợp toàn tập. Báo cáo theo format:
+
+1. Tổng thời lượng: <X> phút <Y> giây.
+2. Mô tả CẢNH 30 GIÂY CUỐI của video gốc.
+3. 5-8 sự kiện chính theo phút.
+4. Cao trào ở khoảng phút thứ mấy.
+5. Cảnh kết tập (1 câu).
+
+KHÔNG xuất SRT, KHÔNG liệt nhân vật (GIAI ĐOẠN 4 sau).

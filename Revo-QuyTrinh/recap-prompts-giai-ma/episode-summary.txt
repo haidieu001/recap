@@ -1,0 +1,53 @@
+⚠ STOP. KHÔNG viết SRT nữa. CHUYỂN SANG GIAI ĐOẠN 7 — TÓM TẮT TẬP {episode_name}.
+
+NHIỆM VỤ MỚI: tổng kết toàn bộ tập {episode_name} thành 1 OBJECT JSON.
+
+TUYỆT ĐỐI KHÔNG:
+- Xuất block SRT (số + timestamp + text).
+- Xuất timestamp `HH:MM:SS,mmm`.
+- Nhắc tới block range, chunk index.
+- Tiếp tục viết tiếp SRT từ block trước.
+
+OUTPUT BẮT BUỘC: 1 object JSON duy nhất, MỞ ĐẦU bằng dấu `{{` và KẾT THÚC bằng dấu `}}`.
+KHÔNG markdown wrapper (```), KHÔNG prose ngoài JSON, KHÔNG giải thích trước/sau.
+
+Schema:
+
+{{
+  "title": "Tên tập 1 câu ngắn, không dấu ngoặc kép trong tên",
+  "summary": "Chi tiết ĐẦY ĐỦ, viết đủ dài: mở đầu → diễn biến → kết tập. Ai làm gì với ai. KHÔNG bóp ngắn, KHÔNG bỏ sót.",
+  "key_events": ["Sự kiện 1", "Sự kiện 2", "Sự kiện 3"],
+  "characters_in_episode": [
+    {{
+      "name": "...",
+      "role": "main | support | antagonist | side",
+      "appearance": "...",
+      "personality": "...",
+      "role_in_story": "...",
+      "relations": "... (bỏ trường nếu không có)",
+      "status": "alive | dead | missing | unknown — trạng thái CUỐI tập này (mặc định unknown nếu không chắc)",
+      "current_arc": "diễn biến TRONG TẬP NÀY — 1 câu"
+    }}
+  ],
+  "world_rules": "Luật thế giới mới trong tập (rỗng nếu không có)"
+}}
+
+Rule nội dung:
+- characters_in_episode liệt TẤT CẢ nhân vật quan trọng (cũ + mới) đã xuất hiện trong tập, lấy từ danh sách
+  nhân vật ĐÃ CÓ TRONG CHAT NÀY: character listing (nếu có) hoặc [SỔ TAY CHỐT HẠ] + từ điển đã nạp.
+- Tên + 4-trục KHỚP CHÍNH XÁC với danh sách nhân vật đó — KHÔNG đặt tên khác đi.
+- "status" chỉ ghi dead/missing khi tập này CHO THẤY rõ điều đó; không chắc → "unknown" (app tự giữ trạng thái cũ).
+- "role" theo tiêu chí ĐO ĐƯỢC, không phán cảm tính: main = xuất hiện XUYÊN tập + hành động quyết định mạch
+  chính; support = phụ trợ tuyến chính, xuất hiện lặp lại; antagonist = đối đầu trực tiếp tuyến chính;
+  side = chỉ 1-2 cảnh. PHÂN VÂN giữa 2 bậc → chọn bậc THẤP hơn (thà support còn hơn main bừa).
+- Nghề / thân phận / tiền án chỉ gán khi tập CHO THẤY trực tiếp về ĐÚNG người đó. Sổ tay/từ điển từng gộp
+  nhầm 2 người → khi tách lại, mỗi thuộc tính về đúng chủ, KHÔNG chia đôi, KHÔNG tự thêm từ nhấn ("biến chất").
+  ❌ bảng tên "Cựu cảnh sát Thám tử tư Gu Jun Mo" trong phòng → ghi Ác Mộng là "cựu cảnh sát biến chất"
+  ✅ nghề đó chỉ của Gu Jun Mo; Ác Mộng không rõ nghề → không ghi nghề, không đoán.
+- ⚠ TÊN NHÂN VẬT ĐÃ CÓ TRONG SERIES MEMORY (nếu được nhồi ở đầu chat): dùng CHÍNH XÁC tên đó,
+  KHÔNG thêm ngoặc, KHÔNG đổi sang tên thật mới. Vd memory có "Ác Mộng" → ghi "Ác Mộng",
+  TUYỆT ĐỐI KHÔNG ghi "Ro Bin (Ác Mộng)" hay "Ro Bin". App khớp tên để gộp nhân vật xuyên tập —
+  thêm ngoặc/đổi tên = tách nhầm 1 người thành 2 entry. Nhân vật MỚI (chưa có trong memory) → đặt tên bình thường.
+- summary + key_events + arc cũng dùng đúng tên memory cho nhân vật cũ (KHÔNG "Ro Bin", chỉ "Ác Mộng").
+
+NHẮC LẠI: chỉ JSON. Nếu bạn bắt đầu output bằng số (vd "1", "201", "309") hoặc timestamp là SAI — phải bắt đầu bằng `{{`.

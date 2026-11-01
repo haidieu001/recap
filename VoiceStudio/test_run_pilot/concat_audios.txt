@@ -1,0 +1,1 @@
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot/audio/scene_01.mp3'

@@ -1,0 +1,19 @@
+# Prompt GĐ3 per-lô. Rule đầy đủ (tra cứu, cảnh câm, euphemism, format) NẰM Ở Gem master — KHÔNG lặp.
+# Từ điển TOÀN PHIM đã nạp ở turn đầu chat → đây chỉ gửi Mapping Log tọa độ + mớm block cuối.
+GIAI ĐOẠN 3 — LÔ {batch_index}/{total_batches} (block {block_range_start} → {block_range_end}, {expected_blocks} block).
+⚠ NGÔN NGỮ ĐẦU RA: viết toàn bộ câu recap bằng {language} (từ điển đã nạp cũng bằng {language}).
+⚠ THỂ LOẠI: {genre} — áp đúng giọng + trọng tâm. Chi tiết thể loại xem khối "THỂ LOẠI — GIỌNG & TRỌNG TÂM" cuối tin (nếu có).
+{prev_tail_note}
+MAPPING LOG (block → giây gốc — MỞ LẠI file từ điển đính kèm, tra ĐÚNG giây cho từng block):
+{mapping_log_block}
+⚠ CÁCH LÀM TỪNG BLOCK (bắt buộc, chống lệch hình):
+  1. Đọc khoảng "Gốc: [mm:ss - mm:ss]" của block.
+  2. MỞ file từ điển, tìm dòng có giây NẰM TRONG (hoặc sát nhất) khoảng đó.
+  3. CHỈ kể nội dung dòng đó. CẤM kể sự kiện ở giây KHÁC — nhất là CẤM kéo cảnh cao trào/án mạng ở giây MUỘN hơn lên block sớm.
+  ⚠ Phim hay có cảnh FLASH-FORWARD (nhá trước bi kịch) xen giữa cảnh đời thường: thấy 1 dòng kịch tính gần đó ĐỪNG nhảy tới — bám đúng giây block trỏ.
+Viết thành câu REVIEW kể chuyện: VIỆC thật + 1 lớp Ý NGHĨA (động cơ / cảm xúc / hệ quả trực tiếp / nhận xét nhẹ —
+công thức đầy đủ ở chỉ dẫn Gem), KHÔNG tả động tác khô khan; nội dung phải ĐÚNG cảnh tại giây gốc.
+TÊN nhân vật: dùng theo BẢNG QUY ĐỔI đã lập ở turn nạp từ điển; nhãn chưa quy đổi → mô tả cụ thể
+("người đàn ông đội mũ"), CẤM "gã/hắn" trần không bám vào ai.
+{words_per_line}
+Xuất ĐÚNG SRT từ block {block_range_start} đến {block_range_end}, đủ {expected_blocks} block, KHÔNG dừng giữa chừng, KHÔNG block ngoài lô.{user_notes_block}

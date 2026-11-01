@@ -1,0 +1,14 @@
+# Prompt CÔNG ĐOẠN HỒ SƠ NHÂN VẬT — flow recap-từ-transcript.
+# Gemini vừa xem PROXY VIDEO TOÀN BỘ phim (nén) 1 lần → liệt hồ sơ nhân vật + tình huống.
+# Format + quy tắc JSON nằm ở Gem master — đây chỉ gửi lệnh + nhãn.
+
+CÔNG ĐOẠN HỒ SƠ NHÂN VẬT
+
+Bạn vừa xem PROXY VIDEO TOÀN BỘ phim (bản nén, xem 1 lần để nắm nhân vật + cốt truyện).
+Làm đúng nhiệm vụ CÔNG ĐOẠN HỒ SƠ NHÂN VẬT trong Gem master — xuất JSON hồ sơ + tình huống.
+ĐẦY ĐỦ TOÀN BỘ nhân vật + tình huống/phân cảnh của CẢ PHIM trong 1 lần này (hồ sơ dùng làm NEO
+cho mọi chunk recap sau, app KHÔNG hỏi lại). KHÔNG bỏ sót nhân vật phụ hay phân cảnh quan trọng.
+Mỗi situation PHẢI có "key_events" — diễn biến CHI TIẾT trong cảnh (ai làm gì, dẫn tới đâu), 2-5 ý/cảnh.
+⚠ CHI TIẾT ĐỀU TAY: cảnh đoạn CUỐI phim chi tiết NGANG cảnh đoạn đầu, KHÔNG loãng dần về cuối.
+Xuất THÊM "episode_summary" (title + summary chi tiết ĐẦY ĐỦ, không bóp ngắn + key_events) tóm tắt cả tập trong cùng JSON.
+{transcript_block}{delta_hint}{user_notes}

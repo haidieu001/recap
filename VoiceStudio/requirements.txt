@@ -1,0 +1,34 @@
+# VoiceStudio — backend Python (dùng với UI Electron ở frontend/)
+# Python 3.10+
+#
+# UI là Electron/React (xem frontend/). Backend chạy qua server.py.
+
+# Web server (backend cho UI Electron)
+fastapi>=0.112
+uvicorn>=0.30
+sse-starlette>=2.0
+
+# LLM qua endpoint web Gemini (cookie, miễn phí — tuỳ chọn, kiểu Revo)
+# CHỈ có trong .venv. Python 3.10 cần shim StrEnum (đã xử lý trong core/llm.py).
+gemini_webapi<2
+
+# Speech-to-text (chạy local, không tốn API)
+faster-whisper>=1.1
+
+# Text-to-speech
+edge-tts>=7.0        # miễn phí, giọng Việt tốt
+kokoro>=0.9          # miễn phí, chạy local, cần soundfile
+soundfile>=0.12
+# Cho giọng Việt Kokoro (model contextboxai/Kokoro-Vietnamese, tải tự động):
+vig2p>=0.1.2         # BỘ CHUYỂN ÂM ĐÚNG (sea-g2p) — thanh điệu chuẩn như Revo
+# (viXTTS clone giọng: coqui-tts + torchaudio — chỉ có trong .venv, xem README)
+openai>=1.40         # OpenAI TTS + dịch (tùy chọn, cần API key)
+# elevenlabs gọi trực tiếp qua HTTP, chỉ cần requests
+
+# Tải video (YouTube / TikTok / Douyin)
+yt-dlp>=2025.1
+
+# Xử lý audio/phụ đề + AI Studio (tạo video faceless)
+requests>=2.31
+PyYAML>=6.0          # đọc frontmatter engine (bộ não)
+# Ảnh: Pollinations (miễn phí, không cần key) qua requests; Pexels tuỳ chọn (cần key)

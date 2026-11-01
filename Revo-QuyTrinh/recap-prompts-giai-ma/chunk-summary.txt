@@ -1,0 +1,9 @@
+# Prompt xuất tóm tắt cuối chunk (carry-over sang chunk sau). Placeholder: {chunk_index}
+# Chỉ gửi lệnh — rule format nằm ở master.
+
+CÔNG ĐOẠN TÓM TẮT CHUNK
+
+Làm đúng nhiệm vụ CÔNG ĐOẠN TÓM TẮT CHUNK trong Gem master — ĐÂY KHÔNG phải công đoạn RECAP SRT.
+Tóm tắt diễn biến chính của chunk {chunk_index} VỪA recap trong ĐÚNG 1-2 câu ngắn (để nối mạch
+sang chunk sau). KHÔNG viết SRT, KHÔNG đánh số block, KHÔNG dấu `-->`, KHÔNG timestamp — chỉ 1-2
+câu văn xuôi.

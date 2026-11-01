@@ -1,0 +1,13 @@
+GIAI ĐOẠN 6 — VIẾT SRT CHUNK {chunk_index}/{total_chunks} (lần #{retry_round}). Ngôn ngữ: {language}.
+
+Block {block_range_start} → {block_range_end} ({chunk_size} block). Mỗi block {keep_seconds}s.
+{words_per_line}
+
+Tua file vừa upload `{cut_filename}` để căn frame. Số block phải đúng {chunk_size}.
+
+{chunk_late_warning}
+{chunk_position_rule}
+{series_context_note}
+{memory_context}
+{user_notes}
+{memory_rule}

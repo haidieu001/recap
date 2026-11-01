@@ -1,0 +1,17 @@
+GIAI ĐOẠN 2 — NHẬN PHẦN VIDEO GỐC (chunk {chunk_index}/{total_chunks}, tập {episode_name}).
+
+OUTPUT LANGUAGE (cho SRT GIAI ĐOẠN 6 sau): {language}.
+
+Xem KỸ phần này. Ghi nhớ để DÙNG LẠI ở GIAI ĐOẠN 6 (viết SRT):
+- Cốt truyện: chuyện gì đang xảy ra, ai làm gì với ai, kết quả ra sao
+- Lời thoại / lời nội tâm nhân vật (sẽ bị bỏ khi video cắt 3s/9s)
+- Động cơ nhân vật: vì sao họ hành động vậy
+- Cảm xúc nhân vật: bực bội / hoảng hốt / vui sướng / sợ hãi
+- Quan hệ giữa các nhân vật trong từng cảnh
+- Continuity các cảnh trung gian (sẽ bị bỏ khi cắt)
+
+⚠ Ở GIAI ĐOẠN 6, video sẽ bị CẮT (giữ 3s / bỏ 9s) → frame thiếu context.
+Bạn PHẢI lấy context từ chunk này để viết SRT đúng nghĩa cảnh,
+KHÔNG được tả frame như camera giám sát.
+
+Trả 1 câu xác nhận ≤200 ký tự theo format master.

@@ -1,0 +1,9 @@
+GIAI ĐOẠN 1 — SERIES CONTEXT.
+
+Series: {series_name}
+
+MEMORY tích lũy từ các tập trước:
+
+{memory_text}
+
+Đọc + ghi nhớ. Trả 1 câu xác nhận ≤200 ký tự theo format master.

@@ -1,0 +1,140 @@
+{
+  "name": "voicestudio-ui",
+  "version": "1.0.0",
+  "description": "VoiceStudio — UI Electron/React (Hướng B)",
+  "author": "VoiceStudio",
+  "license": "MIT",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "dev:tauri": "tauri dev",
+    "build": "vite build",
+    "tauri": "tauri",
+    "build:tauri": "vite build && tauri build",
+    "start": "tauri dev"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-dialog": "^2.0.0",
+    "@tauri-apps/plugin-process": "^2.0.0",
+    "@tauri-apps/plugin-shell": "^2.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "build": {
+    "appId": "com.voicestudio.app",
+    "productName": "VoiceStudio",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../server.py",
+        "to": "backend/server.py"
+      },
+      {
+        "from": "../requirements.txt",
+        "to": "backend/requirements.txt"
+      },
+      {
+        "from": "../core",
+        "to": "backend/core",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "../engines",
+        "to": "backend/engines"
+      },
+      {
+        "from": "../voice_pro",
+        "to": "backend/voice_pro",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!browser_profile/**",
+          "!profiles/**",
+          "!output/**",
+          "!uploads/**"
+        ]
+      },
+      {
+        "from": "../.venv",
+        "to": "backend/.venv",
+        "filter": [
+          "**/*",
+          "!**/__pycache__/**",
+          "!**/*.pyc",
+          "!**/*.pyo",
+          "!**/*.pyi",
+          "!Lib/site-packages/~*/**",
+          "!Lib/site-packages/pip/**",
+          "!Lib/site-packages/pip-*/**",
+          "!Lib/site-packages/wheel/**",
+          "!Lib/site-packages/wheel-*/**",
+          "!Lib/site-packages/torch/include/**"
+        ]
+      },
+      {
+        "from": "C:/Users/USA/AppData/Local/Programs/Python/Python310",
+        "to": "backend/python-base",
+        "filter": [
+          "**/*",
+          "!Lib/site-packages/**",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "../models/viXTTS/config.json",
+        "to": "backend/models/viXTTS/config.json"
+      },
+      {
+        "from": "../models/viXTTS/vocab.json",
+        "to": "backend/models/viXTTS/vocab.json"
+      },
+      {
+        "from": "../models/viXTTS/refs",
+        "to": "backend/models/viXTTS/refs"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "dir"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "icon": "build/icon.png"
+    }
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^33.2.0",
+    "electron-builder": "^26.15.3",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.3",
+    "wait-on": "^8.0.1"
+  }
+}

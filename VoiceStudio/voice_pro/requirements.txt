@@ -1,0 +1,6 @@
+flask>=3.0
+flask-cors
+httpx[http2]
+playwright
+orjson
+python-dotenv

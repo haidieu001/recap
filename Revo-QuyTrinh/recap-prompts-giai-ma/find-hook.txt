@@ -1,0 +1,20 @@
+GIAI ĐOẠN 5 — TÌM HOOK MỞ ĐẦU ({hook_seconds}s liền mạch, không montage).
+
+Chọn moment CAO TRÀO NHẤT của tập (twist sốc, đối đầu sinh tử, tiết lộ bí mật, cảm xúc bùng nổ).
+Có cả visual ấn tượng + lời thoại/cảm xúc mạnh. Gợi tò mò "chuyện gì xảy ra tiếp?".
+
+KHÔNG chọn:
+- Visual rỗng (ánh sáng / hiệu ứng / phong cảnh không thoại).
+- Opening / intro / outro / recap đầu tập.
+- Cảnh spoiler hoàn toàn kết tập.
+
+Format JSON thuần:
+
+{{
+  "start_seconds": 0.0,
+  "end_seconds": 5.0,
+  "reason": "Lý do ngắn gọn"
+}}
+
+- start_seconds, end_seconds tính bằng giây từ đầu video gốc.
+- end_seconds - start_seconds = {hook_seconds} chính xác.

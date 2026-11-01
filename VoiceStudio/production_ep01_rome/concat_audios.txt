@@ -1,0 +1,8 @@
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_01.mp3'
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_02.mp3'
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_03.mp3'
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_04.mp3'
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_05.mp3'
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_06.mp3'
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_07.mp3'
+file 'D:/2026/RECAP/VoiceStudio/production_ep01_rome/audio/scene_08.mp3'

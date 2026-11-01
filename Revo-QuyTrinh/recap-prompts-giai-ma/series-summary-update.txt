@@ -1,0 +1,54 @@
+⚠ STOP. KHÔNG viết SRT nữa. CHUYỂN SANG GIAI ĐOẠN 8 — UPDATE TỔNG QUAN SERIES.
+
+Series "{series_name}" đã có {episode_count} tập, vừa xem xong tập {episode_name}.
+
+NHIỆM VỤ: tổng hợp toàn bộ series tới giờ thành 1 OBJECT JSON.
+
+TUYỆT ĐỐI KHÔNG:
+- Xuất block SRT.
+- Xuất timestamp.
+- Tiếp tục SRT từ tập vừa rồi.
+
+OUTPUT BẮT BUỘC: 1 object JSON duy nhất, MỞ ĐẦU bằng `{{` và KẾT THÚC bằng `}}`.
+KHÔNG markdown wrapper, KHÔNG prose ngoài JSON.
+
+Schema:
+
+{{
+  "summary": "Mạch chuyện CHÍNH của TOÀN BỘ series tới giờ — chi tiết ĐẦY ĐỦ, đủ dài, KHÔNG bóp ngắn. Giữ tất cả thread cũ + thêm diễn biến tập {episode_name}. KHÔNG bịa, KHÔNG xoá thread cũ.",
+  "world_rules": "1-3 câu setting / luật thế giới. Trống nếu không có gì đặc biệt.",
+  "characters": [
+    {{
+      "name": "Tên nhân vật (khớp danh sách nhân vật trong chat: character listing hoặc [SỔ TAY CHỐT HẠ] + series memory)",
+      "status": "alive | dead | missing | unknown",
+      "current_arc": "1-2 câu diễn biến XUYÊN TẬP của nhân vật tới giờ (khác arc 1 tập ở GĐ 7)"
+    }}
+  ],
+  "unresolved_mysteries": [
+    "Bí ẩn 1 chưa giải",
+    "Bí ẩn 2 chưa giải"
+  ]
+}}
+
+Rule field mới:
+- "status" enum CỨNG: alive | dead | missing | unknown. Mặc định "unknown" nếu không chắc.
+- "current_arc" XUYÊN TẬP, khác "arc" ở GĐ 7 (chỉ trong 1 tập). VD: tới tập 3 đã trở thành kẻ thù chính.
+- "characters" liệt TẤT CẢ nhân vật quan trọng của series (cũ + mới), KHÔNG chỉ tập này.
+- "unresolved_mysteries" liệt mọi bí ẩn CHƯA giải tới hết tập {episode_name}. Đã giải → bỏ khỏi list. Trả TOÀN BỘ list mới, không append delta.
+
+⚠ RULE FACT ACCURACY (CỰC KỲ QUAN TRỌNG — đọc kỹ):
+- "summary" PHẢI ĐÚNG SỰ THẬT: ai làm gì cho ai, KHÔNG được hoán vị nhân vật.
+- VD SAI: "Jun Mo truy sát Chae Ni" khi thực tế là Un Jeong (nhân viên dân nguyện) gọi cảnh sát bắt 2 gã đồng phạm ở bãi rác.
+- VD SAI: gộp 2 nhân vật khác nhau vào 1 hành động. Vd Un Jeong (nhân viên dân nguyện, dị nhân 3972) ≠ Jun Mo (thám tử tư bà nội thuê).
+- Trước khi viết summary, RÀ LẠI từng câu: nhân vật X được gọi tên có ĐÚNG là người làm hành động đó trong tập không?
+- KHÔNG dùng chức danh chung ("thám tử", "nhân viên") thay tên — dùng đúng TÊN ĐỊNH DANH để không gây hiểu lầm.
+
+⚠ RULE DEDUP NHÂN VẬT:
+- Mỗi nhân vật xuất hiện ĐÚNG 1 LẦN trong mảng "characters". KHÔNG tạo 2 entry cho cùng 1 người.
+- VD SAI: cả "Người đàn ông áo khoác xanh (Choi Yeong Jun)" và "Choi Yeong Jun" — 2 entry cùng người.
+- ⚠ TÊN NHÂN VẬT ĐÃ CÓ TRONG SERIES MEMORY: dùng CHÍNH XÁC tên memory đang dùng (vd "Ác Mộng"),
+  KHÔNG thêm ngoặc, KHÔNG đổi sang tên thật mới hé lộ. App khớp tên để gộp — đổi tên/thêm ngoặc = tách
+  nhầm 1 người thành 2 entry. Phim cố ý gọi biệt danh ("Ác Mộng", "Gà Mờ") → GIỮ biệt danh, KHÔNG đổi.
+- Nhân vật MỚI (chưa có trong memory) lộ tên thật ngay tập này → đặt 1 tên nhất quán, KHÔNG 2 entry.
+
+NHẮC LẠI: chỉ JSON. Output phải bắt đầu bằng `{{`.

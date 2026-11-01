@@ -1,0 +1,8 @@
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_01.mp3'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_02.mp3'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_03.mp3'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_04.mp3'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_05.mp3'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_06.mp3'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_07.mp3'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/audio/scene_08.mp3'

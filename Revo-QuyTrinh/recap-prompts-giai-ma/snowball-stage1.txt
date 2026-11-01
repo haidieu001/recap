@@ -1,0 +1,26 @@
+# Per-stage GĐ1 (snowball). Rule đầy đủ ở Gem master (master-gem-snowball.txt). Đây chỉ command + biến.
+# App gửi KÈM video phần {part_index}. {prev_notebook} rỗng ở phần 1.
+GIAI ĐOẠN 1 | Output: {language} | Genre: {genre}
+
+Phần {part_index}/{total_parts}. Video phần này bắt đầu từ 00:00 — ghi mm:ss TỪ ĐẦU PHẦN, KHÔNG dùng giờ phim gốc.
+VIẾT TOÀN BỘ sổ tay + từ điển bằng {language} (thoại: dịch từ âm thanh gốc sang {language}).
+{prev_notebook}{rough_srt_block}
+Xem video phần vừa gửi → xuất ĐÚNG 2 khối theo master, THỨ TỰ: [SỔ TAY NHÂN VẬT] TRƯỚC, rồi [TỪ ĐIỂN CỐT TRUYỆN].
+⚠ MỖI khối PHẢI có dòng marker `[SỔ TAY NHÂN VẬT]` / `[TỪ ĐIỂN CỐT TRUYỆN]` ở đầu — KHÔNG bỏ, KHÔNG nhảy thẳng vào thoại.
+- Sổ tay: mỗi NV 1 dòng `Tên: Ngoại hình:... Tính cách:... Vai trò:...` (KHÔNG bullet *, -).
+  Tên nhân vật LẤY TỪ cách họ được gọi trong thoại (biệt danh phim → giữ biệt danh), KHÔNG bịa/đoán tên thật.
+- Từ điển: dòng thoại `mm:ss Tên: thoại` (vd `16:47 Gà Mờ: Chú ơi!`) ; dòng cảnh `mm:ss [cảnh] mô tả`.
+  TÊN ghi thẳng, KHÔNG bọc ngoặc nhọn `< >`. PHẢI có tên người nói mọi dòng thoại (KHÔNG để `mm:ss : thoại`). KHÔNG vách ngăn |.
+Ghi liền mạch 100%, KHÔNG bỏ cảnh câm. Đặc điểm nhân vật BẤT BIẾN (không chỉ trang phục).
+Sổ tay: Ngoại hình mở đầu bằng giới tính + ~tuổi + kiểu tóc/mặt + dáng người (❌ ghi nghề thay ngoại hình).
+Người chưa rõ tên: ĐỐI CHIẾU sổ tay được mớm trước khi mở nhãn vô danh; ngờ ngợ → ghi kèm `(nghi là <tên>)`.
+Chữ trên bảng tên/thẻ trong cảnh → chỉ ghi `[cảnh] ...`, KHÔNG điền vào tên/vai trò người đang đứng đó.
+Cảnh có biểu cảm / không khí RÕ trên hình (thở dốc, mặt thất thần, run rẩy, trời sập tối, mưa nặng hạt)
+→ ghi kèm vài từ CUỐI dòng đó (chỉ thứ nhìn/nghe thấy; KHÔNG mở dòng mới, KHÔNG suy diễn nội tâm).
+⚠ Phim ít/không thoại (chỉ tiếng nền): ghi 1 dòng `[cảnh]` cho mỗi VIỆC riêng (đơn vị = 1 việc hoàn chỉnh,
+mật độ ~1 dòng/12-18s). 1 việc kéo dài (gom củi, ôm đá về, câu cá) = ĐÚNG 1 DÒNG dù 30-60s — TUYỆT ĐỐI
+KHÔNG chẻ thành "bắt đầu/tiếp/xong". Chỉ mở dòng mới khi CHUYỂN việc khác. Chẻ vụn → recap LẶP; đói → lệch giây.
+⚠ BÓC HẾT VIDEO: phần này dài ~{part_duration_mmss}. PHẢI bóc tới GIÂY CUỐI — mm:ss của dòng từ điển
+CUỐI CÙNG phải ≈ {part_duration_mmss} (không lệch quá 1-2 phút). TUYỆT ĐỐI KHÔNG dừng giữa chừng / kết sớm
+khi mới xem 2/3 video. Chưa tới cuối phần thì CHƯA được ghi dòng kết.
+Khi viết XONG hoàn chỉnh (đã tới cuối video), kết thúc bằng ĐÚNG 1 dòng cuối cùng: === HẾT GIAI ĐOẠN 1 ===

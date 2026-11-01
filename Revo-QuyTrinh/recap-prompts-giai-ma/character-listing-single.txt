@@ -1,0 +1,7 @@
+GIAI ĐOẠN 4 — LIỆT KÊ NHÂN VẬT + TÌNH HUỐNG (tích lũy từ đầu phim đến hết chunk vừa upload).
+
+Xuất JSON thuần theo format master.
+
+Mỗi character có "arc_by_chunk" — list theo thứ tự chunk, mỗi entry 1 câu ngắn ghi NHÂN VẬT NÀY LÀM GÌ Ở CHUNK ĐÓ. Dùng để KHỚP nhân vật xuyên chunk khi viết SRT GIAI ĐOẠN 6.
+{delta_hint}
+{user_notes}

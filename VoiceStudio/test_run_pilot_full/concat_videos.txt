@@ -1,0 +1,8 @@
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_01.mp4'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_02.mp4'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_03.mp4'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_04.mp4'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_05.mp4'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_06.mp4'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_07.mp4'
+file 'D:/2026/RECAP/VoiceStudio/test_run_pilot_full/conformed/conformed_scene_08.mp4'

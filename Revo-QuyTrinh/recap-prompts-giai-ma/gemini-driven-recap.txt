@@ -1,0 +1,90 @@
+RECAP MODE — GEMINI CHỌN CẢNH.
+
+OUTPUT LANGUAGE: {language}.
+
+Đây là VIDEO GỐC NGUYÊN BẢN dài {video_minutes} phút. XEM THẬT KỸ từ đầu đến cuối, KHÔNG lướt.
+
+NHIỆM VỤ: viết kịch bản recap (tóm tắt video) thời lượng MỤC TIÊU {recap_minutes} phút (chính xác {recap_seconds_total} giây). Bạn TỰ chọn các cảnh quan trọng theo thứ tự thời gian, mỗi cảnh là 1 block voiceover trong SRT.
+
+OUTPUT FORMAT — BẮT BUỘC TUÂN THỦ TUYỆT ĐỐI:
+
+- Trả về CHỈ 1 file SRT, KHÔNG mở đầu, KHÔNG đóng phim, KHÔNG giải thích, KHÔNG markdown.
+- Mỗi block có 3 phần theo thứ tự:
+  1. Số thứ tự block (1, 2, 3, ...).
+  2. Timestamp recap (theo định dạng SRT chuẩn `HH:MM:SS,mmm --> HH:MM:SS,mmm`) — tính từ 0 và tăng dần, ĐỘ DÀI MỖI BLOCK TRONG TIMESTAMP RECAP = ĐỘ DÀI CẢNH GỐC.
+  3. Dòng text body bắt đầu CHÍNH XÁC bằng anchor `[SRC HH:MM:SS,mmm-HH:MM:SS,mmm]` (1 khoảng trắng sau `[SRC`, dấu `-` ngăn start và end, dùng dấu phẩy hoặc dấu chấm cho phần milli-giây), tiếp ngay sau là khoảng trắng rồi đến voiceover.
+
+VÍ DỤ 3 BLOCK ĐÚNG — MỖI BLOCK 3.0s, ANCHOR NHẢY THEO DRAMA:
+```
+1
+00:00:00,000 --> 00:00:03,000
+[SRC 00:08:12,000-00:08:15,000] Nhân vật bước vào phòng tối, ánh mắt căng thẳng.
+
+2
+00:00:03,000 --> 00:00:06,000
+[SRC 00:08:42,000-00:08:45,000] Sư phụ ngồi đó, lạnh lùng nhìn xuống khiến anh run sợ.
+
+3
+00:00:06,000 --> 00:00:09,000
+[SRC 00:14:25,000-00:14:28,000] Anh lùi về phía cửa, quyết định liều mạng chạy trốn.
+```
+Nhận xét: cả 3 block đúng 3.0s. Anchor nhảy phút 8 → 14 (bỏ cảnh trống). Voiceover ≤ 12 từ. ĐÚNG.
+
+VÍ DỤ SAI — TUYỆT ĐỐI KHÔNG:
+```
+SAI 1: cảnh khác 3.0s (3.1s, 3.5s, 4s, 6s)
+00:00:00,000 --> 00:00:03,100  ← phải end ở ,000
+[SRC 00:12:34,000-00:12:37,100]  ← phải end ở 37,000
+
+SAI 2: anchor cách đều suốt phim (sample đều)
+1: [SRC 00:00:00,000-00:00:03,000]
+2: [SRC 00:00:20,000-00:00:23,000]
+3: [SRC 00:00:40,000-00:00:43,000]
+... (cứ 20s 1 cảnh — KHÔNG được)
+
+SAI 3: voiceover > 12 từ
+"Nhân vật chính bước vào phòng tối, lòng đầy lo âu căng thẳng vì biết sư phụ đang giận dữ" ← 17 từ, vượt mức
+```
+
+{characters_anchor}
+5 LUẬT BẮT BUỘC:
+
+1. KHÔNG sót anchor `[SRC ...]` ở BẤT KỲ block nào — kể cả block 1 và block cuối. Block thiếu anchor → tool reject và yêu cầu viết lại.
+2. Mọi `[SRC start-end]` phải nằm trong khoảng `00:00:00,000` đến cuối phim (phim dài {video_minutes} phút). KHÔNG bịa thời điểm vượt ngoài phim.
+3. `start < end` ở mỗi anchor. Anchor ngược (end < start) → reject.
+4. Các anchor PHẢI sắp xếp theo thứ tự thời gian gốc TĂNG DẦN. Anchor[i+1].start ≥ Anchor[i].end (cho phép overlap tối đa 0.5 giây do làm tròn). KHÔNG nhảy lùi về quá khứ.
+5. TỔNG (end - start) của TẤT CẢ anchor cộng lại phải ≈ {recap_seconds_total} giây (sai lệch tối đa ±10%). KHÔNG vượt quá, KHÔNG ngắn hơn nhiều.
+
+⚡ ƯU TIÊN CAO NHẤT — BÁM CẢNH ĐỂ KỂ CỐT TRUYỆN, KHÔNG PHẢI ĐỂ TẢ FRAME:
+
+- Mỗi block phải đẩy mạch chuyện tiến lên: ai làm gì, vì sao, dẫn tới hệ quả.
+- Nếu câu chỉ đúng hình ảnh nhưng chưa giúp mạch tóm tắt liền mạch hơn → VIẾT LẠI theo hướng kể chuyện.
+- VÍ DỤ:
+  ❌ "Chàng lập tức vung tay lên không trung kích hoạt lá bùa." (tả động tác)
+  ✅ "Hàn Lập kích hoạt trận pháp phòng ngự, dựng rào chắn trước khi địch ập tới." (kể chuyện)
+- Rule này vượt mọi rule format. Format đúng nhưng kể rời rạc = SAI.
+
+QUY TẮC VOICEOVER:
+
+- {words_per_line}
+- TỐI ĐA 12 TỪ tiếng Việt/block (TTS ~4 từ/giây × 3 giây). 8-12 từ là phù hợp.
+- Câu đầy đủ ý, kết gọn — KHÔNG cụt giữa ý, KHÔNG dài tràn cảnh sau.
+- Voiceover liền mạch kể chuyện, kết nối block i sang block i+1.
+- KHÔNG nói chung chung "cuộc phiêu lưu bắt đầu", KHÔNG triết lý.
+
+QUY TẮC CHỌN CẢNH (CỐT LÕI — ĐỌC KỸ):
+
+- ĐỘ DÀI MỖI CẢNH: CỐ ĐỊNH ĐÚNG 3.0 GIÂY (3000ms). Mỗi anchor `[SRC start-end]` có `end - start = 3000ms` chính xác. KHÔNG 3.1s, KHÔNG 3.25s, KHÔNG 3.5s. CHỈ 3.0s.
+- TỔNG SỐ BLOCK = {recap_seconds_total} ÷ 3 = ĐÚNG {min_blocks_hint} block (cho phép sai lệch ±2 block).
+- PHÂN BỐ ANCHOR THEO DRAMA, KHÔNG SAMPLE ĐỀU:
+  - Cảnh cao trào / twist / kết phim → 3-5 block LIỀN nhau (anchor liên tục: 25:10 → 25:13 → 25:16).
+  - Cảnh chuyển cảnh / thường → 1 block, anchor nhảy XA cảnh trước.
+  - Cảnh credits, intro trống, fade lặng, bridge nhạc dài → BỎ HẲN.
+  - Pattern start NHẢY theo drama: phút 2 → 5 → 12 → 18 → 30 → 45 (theo cao trào), KHÔNG cách đều mỗi 13-20s.
+- ƯU TIÊN: hành động rõ, hội thoại có thông tin, twist bất ngờ, cao trào, kết thúc rõ.
+
+{user_notes}
+{retry_feedback}
+TRƯỚC KHI TRẢ LỜI: rà soát lại xem có sót anchor `[SRC ...]` ở block nào không. Cộng nhẩm tổng `(end - start)` ≈ {recap_seconds_total} giây chưa. Nếu sai, sửa ngay trong response, đừng trả lời.
+
+CHỈ TRẢ FILE SRT THUẦN, KHÔNG VĂN GIỚI THIỆU.

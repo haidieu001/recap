@@ -1,0 +1,13 @@
+# Prompt BƯỚC 1 mỗi chunk (flow cô lập) — nhồi JSON hồ sơ ĐẦY ĐỦ làm sẵn.
+# Gemini chỉ GHI NHỚ ngữ cảnh (tuyến truyện-nhân vật-phân cảnh) + xác nhận, KHÔNG sinh JSON, KHÔNG SRT.
+# Rule chi tiết nằm ở Gem master — đây chỉ gửi lệnh + biến {characters_json}.
+
+CÔNG ĐOẠN GHI NHỚ NGỮ CẢNH
+
+Dưới đây là HỒ SƠ NHÂN VẬT + PHÂN CẢNH ĐẦY ĐỦ của cả phim (app đã làm sẵn 1 lần). ĐỌC + GHI NHỚ
+để tách phụ đề đúng tên + viết SRT đồng bộ nhân vật xuyên chunk:
+
+{characters_json}
+
+Xác nhận đã nắm tuyến truyện, nhân vật, phân cảnh bằng 1 dòng ngắn. KHÔNG sinh JSON mới, KHÔNG sửa
+hồ sơ, KHÔNG tách sub, KHÔNG viết SRT — chờ lệnh công đoạn tiếp theo.

@@ -1,0 +1,5 @@
+GIAI ĐOẠN 2 — NHẬN PHẦN VIDEO GỐC (series mode, chunk {chunk_index}/{chunk_total}, tập {episode_name}).
+
+OUTPUT LANGUAGE (cho SRT GIAI ĐOẠN 6 sau): {language}.
+
+Xem kỹ phần này + ghi nhớ. Trả 1 câu xác nhận ≤200 ký tự theo format master.

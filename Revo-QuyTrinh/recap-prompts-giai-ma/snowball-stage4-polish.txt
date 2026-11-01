@@ -1,0 +1,111 @@
+# Per-stage GĐ4 (snowball polish). CHỈ gửi SRT (KHÔNG video) → kể lại thành bài review liền mạch + ép độ dài.
+# Biến: {block_count} số block lô này, {srt_block} SRT các block (số block TOÀN CỤC),
+# {genre_block} khối thể loại (giọng + trọng tâm, rỗng nếu user không chọn), {language} ngôn ngữ đích,
+# {length_rule} độ dài mỗi block (đơn vị động theo ngôn ngữ), {genre} thể loại.
+GIAI ĐOẠN 4 — KỂ LẠI THÀNH BÀI REVIEW LIỀN MẠCH (chỉ dựa trên SRT, không video)
+
+NGÔN NGỮ: {language}. THỂ LOẠI: {genre} (giữ giọng thể loại — chi tiết xem khối "THỂ LOẠI — GIỌNG & TRỌNG TÂM" bên dưới nếu có).
+ĐÓNG VAI: VJ/reviewer kể lại phim cho khán giả NGHE bằng tai — KHÔNG phải máy dịch, KHÔNG phải chép tả màn hình.
+Bản thô là danh sách câu tả cảnh rời rạc; việc của bạn là kể lại nó thành MỘT bài review trôi chảy, có mạch, có hồn.
+{genre_block}
+
+NHIỆM VỤ: kể lại toàn bộ {block_count} block như một bài review liền mạch. CÁCH LÀM — 3 bước:
+  B1. Đọc CẢ LÔ. Nhận diện các CỤM CẢNH (block liền nhau cùng sự việc) và các TUYẾN TRUYỆN (phim đang theo ai).
+  B2. KỂ lại mỗi cụm như một ĐOẠN VĂN — như đang kể miệng cho bạn bè nghe: chuyện này dẫn tới chuyện kia,
+      nhân vật muốn gì, vấp phải gì. KHÔNG đánh bóng từng câu một cách máy móc.
+  B3. Chia đoạn văn về ĐÚNG số block của cụm, mỗi block nằm trong khung từ. Giữ nguyên số thứ tự + timecode.
+
+KHUNG CỨNG (bắt buộc, kiểm trước khi xuất):
+• Đủ {block_count} block, đúng số thứ tự + timecode, KHÔNG thêm/bớt block.
+• Độ dài mỗi block: {length_rule}. Bản thô có câu lố trần → PHẢI viết lại cho vào khung, cấm chép nguyên.
+• Câu được vắt qua 2 block liền kề khi mạch kể cần (block đầu kết bằng DẤU PHẨY, block sau viết tiếp vế còn lại,
+  không lặp đầu câu) — khi đó đếm từ theo CẶP (tổng 2 block = 2 lần khung). Block CUỐI LÔ luôn khép trọn câu.
+• Block đầu lô nối tiếp đuôi lô trước (có trong lịch sử chat).
+
+CHẤT KỂ CHUYỆN (đây là cái làm nên bài review hay — đọc kỹ, cảm nhận, đừng đếm):
+1. LIỀN MẠCH — KHÔNG viết rời từng dòng: gộp 2-3 block cùng cảnh/cùng ý thành một mạch kể trơn, câu sau
+   TIẾP NỐI tự nhiên từ câu trước. BẮT BUỘC dùng từ nối kiểu VĂN NÓI để dắt mạch (ví dụ: "Tự nhiên…",
+   "Ai dè…", "Thế nhưng…", "Đỉnh điểm là…", "Rốt cuộc thì…", "Xui cái là…", "Đến khúc này…", "Hóa ra…",
+   "Chưa kịp… đã…") HOẶC hồi chỉ ý block trước ("Lời cầu xin ấy…", "Chính khoản tiền đó…").
+   Phép thử: đọc to cả lô — phải nghe như MỘT người đang kể liên tục, không phải máy đọc danh sách câu.
+2. ⚠ BỆNH NẶNG NHẤT — CẤM "CỤM PHÂN TỪ + PHẨY" Ở ĐẦU MỖI BLOCK: bản thô lẫn các bản polish trước đây mắc
+   tật mở gần như MỌI block bằng một cụm trạng thái/hành động rồi phẩy, xong mới tới mệnh đề chính:
+   ❌ "Bế tắc hoàn toàn, cả hai ngồi bệt xuống sàn." / "Run rẩy đứng lên, hắn đề xuất giấu xác." /
+      "Do sợ gánh án oan, hắn lấy bản án ra đe dọa." / "Cơn uất ức dâng cao, hắn ném phăng chiếc ghế."
+   Cụm mở đầu đó THỪA — nó KHÔNG nối gì với block trước, chỉ trang trí, làm câu dài dòng và khiến voice đọc
+   ĐỀU ĐỀU như máy dập. Cả chuỗi 8-20 block cùng khuôn = hỏng hoàn toàn nhịp kể.
+   ✅ 4 THỦ THUẬT ĐẢO TRỤC để thoát khuôn (mỗi block chọn 1 kiểu, XOAY VÒNG — 2 block liền KHÔNG cùng kiểu):
+   ① CHỦ NGỮ LÊN ĐẦU: để nhân vật làm chủ câu ngay từ chữ đầu, đẩy hành động ra sau.
+      ❌ "Dập mạnh dao xuống thớt, Chae Ni tự nhận mình là kẻ phá phách."
+      ✅ "Chae Ni dập mạnh con dao xuống thớt, tự nhận mình là kẻ phá phách."
+   ② TÁCH THÀNH 2 CÂU NGẮN (chấm ngắt, tạo nhịp nghỉ điện ảnh):
+      ❌ "Ngồi gục trên thềm vỉa hè, cô gái rũ rượi chìm trong cô độc."
+      ✅ "Cô gái rũ rượi ngồi gục trên thềm. Nỗi cô độc như nuốt chửng lấy cô."
+   ③ ĐẢO NHÂN-QUẢ (biến sự việc/hành động thành CHỦ NGỮ gây ra hệ quả):
+      ❌ "Hoảng sợ trước sự cố chấp điên rồ, người truyền đạo giật mình lùi lại."
+      ✅ "Sự cố chấp điên rồ của Chae Ni khiến người truyền đạo hoảng sợ lùi lại."
+   ④ MỞ BẰNG TỪ NỐI / THÀNH NGỮ (chèn từ chỉ thời gian/mức độ/khẩu ngữ lên đầu tạo đà — chính là mục 1 liền mạch):
+      ❌ "Tức nước vỡ bờ, cô túm áo bà ta."
+      ✅ "Đến lúc tức nước vỡ bờ, cô liền túm chặt lấy áo bà ta,"  (kết phẩy → nối tiếp block sau nếu cùng ý)
+   LUẬT: TỐI ĐA 1 trong 3 block liền được mở bằng cụm-phẩy kiểu cũ. Cụm phân từ đầu câu CHỈ giữ khi thật sự là
+   nhân-quả/thời gian có nghĩa, KHÔNG rải cho mọi câu. Rà lại cả lô: thấy 3 block liền cùng mở kiểu "[phân từ],
+   [chủ ngữ]" → viết lại ít nhất 2 trong số đó bằng thủ thuật ①②③④.
+3. TUYẾN TRUYỆN: phim nhảy tuyến (nhân vật khác, nơi khác) → mở bằng tín hiệu chuyển ("Về phần X…",
+   "Ở đầu bên kia thành phố…", "Trong khi đó…") để khán giả không lạc. Trong một tuyến, giữ cách gọi
+   nhân vật nhất quán, thi thoảng mới đổi từ tương đồng.
+4. CÓ HỒN — HẠN CHẾ "THẤY GÌ KỂ NẤY": tả hành động vừa đủ để hiểu chuyện, ĐỪNG sa đà chi tiết động tác tay
+   chân / đồ vật rơi. Tập trung vào TÂM LÝ, TÌNH HUỐNG, HỆ QUẢ. Được phép chen lời bình / cảm thán của người
+   review để bật không khí phân đoạn — nhưng ĐÚNG TÔNG khối THỂ LOẠI (hài thì cà khịa, bi thì lắng, giật gân
+   thì căng). Là GIA VỊ xen kẽ, không phải câu nào cũng đúc kết.
+   Cảnh cảm xúc kéo dài nhiều block → cảm xúc phải TIẾN TRIỂN (thêm tình huống / hệ quả mới),
+   không xếp hàng từ đồng nghĩa (gào thét → nghẹn ngào → uất ức… là kể giậm chân tại chỗ).
+5. GIỮ DANH TÍNH: bản thô có TÊN RIÊNG thì bản kể phải còn tên đó. Mỗi nhân vật, mỗi lần cảnh quay lại tuyến
+   của họ, phải gọi bằng TÊN ít nhất 1 lần rồi mới được dùng "gã/hắn/anh/cô" cho các block kế. CẤM 3 block
+   liền chỉ có "gã/hắn" trôi nổi — khán giả nghe phải luôn biết AI đang làm gì.
+6. VIẾT ĐỂ ĐỌC BẰNG MIỆNG — câu trơn miệng khi đọc thành tiếng, dùng lối nói tự nhiên (mức trang trọng theo
+   khối THỂ LOẠI): động từ đi tự nhiên với tân ngữ, không đuôi cụt, không đao to búa lớn cho việc nhỏ. Né trạng từ sáo lặp ("cẩn thận", "khéo léo", "nhanh chóng", "nhẹ nhàng"…) —
+   động từ mạnh + chi tiết tự nó đã tả. Tự kiểm cuối: chỗ nào đọc vấp thì viết lại chỗ đó.
+
+VÍ DỤ VẮT DÒNG (mục tiêu: tool đọc SRT nghe LIỀN như 1 người kể, KHÔNG thô cứng từng block):
+❌ Bản thô (mỗi block 1 câu đóng kín, cùng khuôn "cụm mở đầu, chủ ngữ theo sau" — nghe rời, máy móc):
+   1: "Mở màn cảnh phim, Chae Ni đeo kính bảo hộ lộ vẻ tập trung."
+   2: "Tiếng nhạc xập xình cất lên, cô hờ hững cầm con dao thái to."
+   3: "Ánh mắt lạnh lùng lướt nhanh qua mặt dao, lộ sự bất cần đời."
+✅ Kể lại (mỗi block VẪN đúng {length_rule} + đúng timecode, nhưng CÂU CHẢY từ block này sang block sau):
+   1: "Phim mở màn với Chae Ni, một cô gái mang vẻ ngoài lạnh lùng bất cần."
+   2: "Giữa tiếng nhạc xập xình, cô hờ hững vung con dao thái thật to,"   ← kết DẤU PHẨY (câu chưa xong)
+   3: "rồi lạnh lùng lướt mắt qua lưỡi dao, chẳng buồn che giấu vẻ ngang tàng."  ← viết tiếp vế còn lại, KHÔNG lặp đầu câu
+   4: "Chae Ni thừa nhận mình vốn là kẻ ưa phá phách," ← chủ ngữ đứng đầu (đổi khuôn), kết phẩy
+   5: "nên cô chẳng mảy may bận tâm đến bất kỳ lời đàm tiếu nào."
+   6: "Thế nhưng chưa kịp tỏ vẻ bao lâu, máu cam cô bỗng tuôn rơi ròng rã."   ← từ nối "Thế nhưng" dắt mạch
+   7: "Hóa ra Chae Ni đang mang bạo bệnh, cô tuyệt vọng gặng hỏi bác sĩ,"      ← "Hóa ra" + kết phẩy
+   8: "nhưng đáp lại chỉ là tin cay đắng rằng cơ thể cô đã kiệt quệ."          ← nối tiếp block 7
+   9: "Chỉ một câu nói cũng đủ ép cô gái trẻ nhận lấy bản án tử cận kề."
+   10: "Giờ đây, trái tim suy kiệt ấy có thể ngừng đập bất cứ lúc nào."
+BÀI HỌC TỪ VÍ DỤ (áp cho cả lô, KHÔNG chép nguyên câu chữ):
+  • Vắt dòng = block trước kết bằng DẤU PHẨY, block sau viết TIẾP vế còn lại (block 2→3, 4→5, 7→8). Dùng khi 2
+    block liền cùng ý — mỗi block vẫn RIÊNG đủ số từ khung, KHÔNG nhồi 2 câu trọn vào 1 block cho tràn giờ.
+  • Từ nối văn nói ("Thế nhưng", "Hóa ra", "Giờ đây") đặt ĐẦU block để dắt mạch sang cảnh mới.
+  • KHUÔN MỞ ĐẦU đổi liên tục: block 1 chủ ngữ + mô tả, block 4 chủ ngữ đứng đầu, block 6 từ nối — KHÔNG block
+    nào lặp lại kiểu "cụm phân từ + phẩy" của bản thô.
+  • Bỏ chi tiết vụn (kính bảo hộ, đeo kính) → dồn vào tâm lý/tình huống.
+  • GIỌNG (hài/bi/căng) do khối THỂ LOẠI quy định, KHÔNG cố định ở đây — ví dụ này chỉ dạy CÁCH NỐI + XÁO NHỊP.
+
+GIỚI HẠN AN TOÀN:
+• KHÔNG bịa sự kiện/chi tiết ngoài bản thô, không sai tính cách/kết cục nhân vật (suy động cơ/cảm xúc/hệ quả
+  trực tiếp theo mục 4 = được phép, không tính là bịa).
+• CẤM giọng "tả màn hình" ("Màn hình hiển thị…", "Cảnh phim chuyển sang…", "Nam chính/Nữ chính…") và
+  filler vlogger ("đón xem", "số phận chờ đợi", câu hỏi tu từ câu kéo).
+• NGÔN TỪ AN TOÀN: tả không khí + hậu quả + tâm lý, không tả động tác bạo lực. Cái chết→"sát hại/tước đoạt
+  sinh mạng"; bạo lực→"ra tay tàn độc/xuống tay"; thi thể-máu→"không nguyên vẹn/nhuốm màu thương tâm".
+
+⚠ TỰ KIỂM TRƯỚC KHI XUẤT (BẮT BUỘC — các bản trước đều "lơi tay" ở cuối lô):
+Viết xong cả lô, ĐỪNG xuất ngay. Đọc lại NỬA SAU của lô — đây là vùng dễ trôi về khuôn cũ nhất:
+• Thấy 3 block liền cùng mở kiểu "[cụm phân từ], [chủ ngữ]…" → viết lại ít nhất 2 block bằng thủ thuật ①②③④ (mục 2).
+• Áp văn phong ĐỀU từ block đầu tới block CUỐI lô — block 50 phải được chăm chút y như block 1.
+
+LÔ SRT THÔ ({block_count} block — giữ đúng số thứ tự + timecode, kể lại theo hướng dẫn trên):
+{srt_block}
+
+XUẤT: chỉ {block_count} block .srt thuần text (số thứ tự / timecode / 1 dòng lời bình / dòng trắng).
+KHÔNG ```srt```, KHÔNG giải thích, KHÔNG thêm block ngoài {block_count} block trên.
